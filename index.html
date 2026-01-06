@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fde2e4, #fff1f2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+}
+
+/* PAGE BASE */
+.page {
+  display: none;
+  width: 100%;
+  max-width: 360px;
+  padding: 25px;
+  text-align: center;
+  transform: scale(0.7);
+  opacity: 0;
+}
+
+.page.active {
+  display: block;
+  animation: zoomPage 0.5s ease forwards;
+}
+
+@keyframes zoomPage {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* PAGE 1 */
+.birthday img { width: 180px; margin-bottom: 20px; }
+.birthday h2 { color: #ec4899; }
+.birthday p { color: #be185d; }
+
+.tap-btn {
+  background: #ec4899;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+}
+
+/* PAGE 2 (PIN) */
+.lock-box {
+  background: #fde7d9;
+  padding: 30px 20px;
+  border-radius: 22px;
+}
+
+.envelope {
+  font-size: 50px;
+  margin: 15px 0;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 6px;
+  background: white;
+  border: 1px solid #ccc;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.keypad button {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 18px;
+  border: none;
+  transition: background 0.15s ease, transform 0.1s ease, opacity 0.2s;
+}
+
+.keypad button:active {
+  background: #f9a8d4;
+  transform: scale(0.92);
+}
+
+.open {
+  background: #ec4899 !important;
+  color: white;
+  opacity: 0.5;
+}
+
+.open.enabled {
+  opacity: 1;
+}
+
+.clear {
+  background: #fda4af !important;
+  color: white;
+}
+
+/* PAGE 3 GAME */
+.game-box {
+  background: white;
+  padding: 20px;
+  border-radius: 22px;
+  position: relative;
+  z-index: 2;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.card {
+  height: 60px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.card.flip { transform: rotateY(180deg); }
+
+.face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+  font-size: 22px;
+}
+
+.front { background: #fbcfe8; }
+.back { background: #ec4899; color: white; transform: rotateY(180deg); }
+
+.win { display: none; margin-top: 20px; }
+
+.win p {
+  animation: zoomText 1.2s infinite;
+}
+
+@keyframes zoomText {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.win button {
+  margin-top: 12px;
+  background: linear-gradient(135deg,#ec4899,#f472b6);
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 25px;
+  font-weight: 600;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  animation: fall linear forwards;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* PAGE 4 REASONS */
+.reasons-box {
+  background: white;
+  padding: 22px;
+  border-radius: 24px;
+}
+
+.reasons-box h3 { color: #be185d; }
+
+.reason {
+  border: 1px solid #f9a8d4;
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reason strong { color: #ec4899; }
+.reason p { display: none; font-size: 13px; margin-top: 6px; }
+
+.reason.active {
+  background: #fce7f3;
+  animation: reasonPop 0.4s ease;
+}
+
+@keyframes reasonPop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.reason.active p { display: block; }
+
+.next-btn {
+  margin-top: 20px;
+  width: 100%;
+  background: #ec4899;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 20px;
+  opacity: 0.4;
+}
+
+.next-btn.enabled {
+  opacity: 1;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* PAGE 5 PLAYLIST */
+.playlist-box {
+  background: white;
+  padding: 22px;
+  border-radius: 24px;
+}
+
+.playlist-box h3 {
+  color: #be185d;
+  margin-bottom: 14px;
+}
+
+.playlist-box img {
+  width: 100%;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  animation: floatImg 3s ease-in-out infinite;
+}
+
+@keyframes floatImg {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.playlist-note {
+  font-size: 13px;
+  color: #be185d;
+  margin-bottom: 10px;
+}
+
+.playlist-note small {
+  font-size: 12px;
+  color: #9d174d;
+}
+
+.playlist-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.playlist-buttons a,
+.playlist-buttons button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 22px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.35s;
+}
+
+.spotify-btn {
+  background: #1DB954;
+  color: white;
+  text-decoration: none;
+}
+
+.next-page-btn {
+  background: linear-gradient(135deg,#ec4899,#f472b6);
+  color: white;
+}
+
+/* PAGE 6 & 7 CHOICE */
+.choice-box {
+  background: white;
+  padding: 24px;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.choice-box h3 {
+  color: #be185d;
+  margin-bottom: 16px;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* cuma satu kolom, jadi vertikal */
+  gap: 14px; /* jarak antar tombol */
+}
+
+.choice-btn {
+  background: #fce7f3;
+  border: 1px solid #f9a8d4;
+  padding: 14px;
+  border-radius: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.choice-btn:hover {
+  background: #fbcfe8;
+  transform: scale(1.05);
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #be185d;
+  font-size: 14px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+#choiceContent p {
+  text-align: left;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page birthday active" id="page1">
+  <img src="img/pocoyo.jpg">
+  <h2>happy birthday my boyfriend!! 🎂</h2>
+  <p>there’s more waiting... ✨</p>
+  <button class="tap-btn" onclick="goPage(2)">tap &lt;3</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="lock-box">
+    <h3>i have a message for u</h3>
+    <p>(hint: hari spesial kita)</p>
+    <div class="envelope">💌</div>
+    <div class="dots" id="dots"></div>
+
+    <div class="keypad">
+      <button onclick="addNum('1')">1</button>
+      <button onclick="addNum('2')">2</button>
+      <button onclick="addNum('3')">3</button>
+      <button onclick="addNum('4')">4</button>
+      <button onclick="addNum('5')">5</button>
+      <button onclick="addNum('6')">6</button>
+      <button onclick="addNum('7')">7</button>
+      <button onclick="addNum('8')">8</button>
+      <button onclick="addNum('9')">9</button>
+      <button class="clear" onclick="clearPin()">✕</button>
+      <button onclick="addNum('0')">0</button>
+      <button class="open" id="openBtn" onclick="checkPin()" disabled>OPEN</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="game-box">
+    <h3>Let’s play a little game 💖</h3>
+    <p>Find all matching pairs</p>
+    <div class="cards" id="cards"></div>
+    <div class="win" id="win">
+      <p>Yay! You found all the pairs 🥰</p>
+      <button onclick="goPage(4)">Continue 💖</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="reasons-box">
+    <h3>Reasons Why I Love You</h3>
+
+    <div class="reason" onclick="toggleReason(this)"><strong>Your Dedication</strong><p>You never give up even when things get hard.</p></div>
+    <div class="reason" onclick="toggleReason(this)"><strong>Your Tenderness</strong><p>You make me feel loved every day.</p></div>
+    <div class="reason" onclick="toggleReason(this)"><strong>Your Humor</strong><p>You always make me laugh.</p></div>
+    <div class="reason" onclick="toggleReason(this)"><strong>Your Beauty</strong><p>Your soul is the most beautiful thing I know.</p></div>
+    <div class="reason" onclick="toggleReason(this)"><strong>Your Heart</strong><p>The way you love is everything I want.</p></div>
+    <div class="reason" onclick="toggleReason(this)"><strong>Your Laugh</strong><p>Your laugh will forever be my favorite sound.</p></div>
+
+    <button class="next-btn" id="nextBtn" disabled onclick="goPage(5)">
+      Open Your Letter 💌
+    </button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <div class="playlist-box">
+    <h3>💖 I Love You so i made playlist for you 💖</h3>
+
+    <img src="img/playlist.jpg">
+
+    <div class="playlist-note">
+      baca halaman selanjutnya sambil dengerin playlist aku yaa,  
+      dengerin lagu nya dari urutan pertama 💗
+      <br><br>
+      <small>
+        noted : kalo link nya gabisa di buka bilang ya  
+        nanti aku kirim
+      </small>
+    </div>
+
+    <div class="playlist-buttons">
+      <a class="spotify-btn"
+         href="https://open.spotify.com/playlist"
+         target="_blank">Open Spotify 🎧</a>
+
+      <button class="next-page-btn" onclick="goPage(6)">Next 💖</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <div class="choice-box">
+    <h3>Choose One 💖</h3>
+    <div class="choice-grid">
+      <button class="choice-btn" onclick="openChoice(1)">🤍 Happy Birthday</button>
+      <button class="choice-btn" onclick="openChoice(2)">🎶 You - Lany</button>
+      <button class="choice-btn" onclick="openChoice(3)">💌 Love Letter</button>
+      <button class="choice-btn" onclick="openChoice(4)">💭 Love Letter</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="page7">
+  <div class="choice-box">
+    <button class="back-btn" onclick="goPage(6)">← kembali</button>
+    <div id="choiceContent"></div>
+  </div>
+</div>
+
+<script>
+function goPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+}
+
+const PASSWORD="13112025";
+let pin="";
+
+function addNum(n){
+  if(pin.length < PASSWORD.length){
+    pin += n;
+    renderDots();
+  }
+}
+
+function clearPin(){
+  pin="";
+  renderDots();
+}
+
+function renderDots(){
+  const d=document.getElementById("dots");
+  const openBtn=document.getElementById("openBtn");
+  d.innerHTML="";
+  for(let i=0;i<PASSWORD.length;i++){
+    const dot=document.createElement("div");
+    dot.className="dot";
+    if(i<pin.length) dot.style.background="#ec4899";
+    d.appendChild(dot);
+  }
+  if(pin.length === PASSWORD.length){
+    openBtn.disabled = false;
+    openBtn.classList.add("enabled");
+  } else {
+    openBtn.disabled = true;
+    openBtn.classList.remove("enabled");
+  }
+}
+
+function checkPin(){
+  if(pin === PASSWORD){
+    goPage(3);
+    initGame();
+  } else {
+    alert("Password salah 😭");
+    clearPin();
+  }
+}
+
+const icons=["💖","💖","⭐","⭐","💌","💌","🎂","🎂"];
+let first=null,lock=false,matched=0;
+
+function initGame(){
+  const c=document.getElementById("cards");
+  c.innerHTML="";
+  matched=0; first=null; lock=false;
+  icons.sort(()=>Math.random()-0.5);
+  icons.forEach(icon=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`<div class="face front">?</div><div class="face back">${icon}</div>`;
+    card.onclick=()=>flip(card,icon);
+    c.appendChild(card);
+  });
+}
+
+function flip(card,icon){
+  if(lock||card.classList.contains("flip"))return;
+  card.classList.add("flip");
+  if(!first){first={card,icon};}
+  else{
+    lock=true;
+    if(first.icon===icon){
+      matched++;
+      first=null; lock=false;
+      if(matched===icons.length/2){
+        document.getElementById("win").style.display="block";
+      }
+    } else {
+      setTimeout(()=>{
+        card.classList.remove("flip");
+        first.card.classList.remove("flip");
+        first=null; lock=false;
+      },800);
+    }
+  }
+}
+
+function toggleReason(el){
+  el.classList.toggle("active");
+  const all=document.querySelectorAll(".reason").length;
+  const active=document.querySelectorAll(".reason.active").length;
+  const btn=document.getElementById("nextBtn");
+  if(active===all){
+    btn.disabled=false;
+    btn.classList.add("enabled");
+  }
+}
+
+function openChoice(n){
+  goPage(7);
+  const c=document.getElementById("choiceContent");
+  
+    if(n===1){
+    c.innerHTML=`
+    <h3>Happy Birthday sayangggg!! 🤍🤍</h3>
+    <p> Maaf belum bisa merayakan langsung di hadapanmu, tapi doa terbaik selalu menyertaimu. Semoga setiap langkahmu dimudahkan, rezekimu dilancarkan, dan semesta selalu berpihak padamu. Tetap jadi pribadi yang aku kenal yaa, pribadi yang nggak pernah berubah dari awal sampai akhir. Teruslah tumbuh, melangkah, dan berbahagia. selamat berkelana, i will always support u from afar 🤍</p>`;
+  }
+  
+      if(n===2){
+    c.innerHTML=`
+    <h3>Lany Was Right.. 🎶</h3>
+    <p><strong>You’re the Sun to the Moon</strong></p>
+    <p>
+    Dalam hidupku, kamu adalah sumber cahaya yang tak pernah pudar— matahari yang tak hanya menerangi, tetapi juga menghangatkan. 
+   <br></br>
+    Kamu hadir bukan sekadar menjadi seseorang, tetapi menjadi prem yang membuat hatiku bernyawa, atma yang membuat setiap detik terasa berarti.
+   <br></br>
+    Dalam perjumpaan kita, aku belajar tentang ketulusan, tentang bagaimana sebuah perasaan.. dapat tumbuh menjadi lebih dari sekadar rasa— tetapi menjadi keyakinan bahwa aku dapat sayang, dan dicintai dengan cara yang paling tenang dan paling manusiawi.
+    </p>`;
+  }
+ 
+  if(n===3){
+    c.innerHTML=`
+    <h3>For Boyfriend.. 💌</h3>
+    <p>When I first met you, I had no idea I was gonna get this attached. As the days went by, I could feel myself slowly falling in love with you. I think about you all the time from the moment I wake up to the moment I fall asleep. When I think about you, I realize that you are the one that holds the key to my heart. I know for a fact we are meant for each other.
+    <br></br>
+    Seeing your smile literally changes my whole day, Just know I will never let go of you and my feelings will never disappear. I wish I was able to explain how wonderful you are to me, how can just look at you and never get tired of your beauty. How the sounds of your voice gives me butterflies. How hearing your laugh makes me smile I wish I could also tell you how much I love you but you have me loss of words. And even if I could put the words together to tell you these things it wouldn't come anywhere near to show you how much you mean to me. i may not be the most perfect girl or the most amazing but i'll put my all into our relationship. i'll treat you like a king. i will give reassurance and loyalty and love and care and affection and attention and i'll try to make you feel like you found home. i really want to do my best for you !! That's my promise to you!!
+   <br></br>
+   I LOVE YOUUUUU GANTENGKUUU 🤍🤍🤍🤍</p>`;
+  }
+  
+    if(n===4){
+    c.innerHTML=`
+    <h3>Something 💭</h3>
+    <p>Kamu itu orang yang baik, aku suka kamu karena ya itu kamu. aku selalu jatuh hati ke kamu setiap harinya, tapi akhir-akhir ini aku ngerasa kayak aku udah nggak kenal kamu lagi, i mean kamu berubah. aku juga nggak tahu persis berubahnya di mana, ini bukan cuma perasaan aku aja, karena aku bener-bener uda mikirin n ngeliat sikap kamu belakangan ini.
+   <br></br>
+   aku jadi bertanya-tanya sendiri, apa aku nggak cukup buat kamu? apa ada sikap aku yang ngga enak sampai bikin kamu berubah? atau mungkin kamu lagi struggle sama diri kamu sendiri, aku juga gatau.
+   <br></br>
+   aku kangen, kangennn banget rasanya. aku kangen kamu yang dulu, kamu yang nggak pernah ngelewatin buat ngasih kabar ke aku, sekecil apa pun itu. aku bener bener sukaa bangett, karna dari awal aku suka kamu karna kamu selalu ngasi kabar meskipun aku ga on kamu tetep ngasi aku kabar. tapi justru yang bkin aku suka ke kamu sekarang perlahan menghilang gitu aja.
+   <br></br>
+   engga aku nggak marah, aku cuma aga sedih sm kecewa. titik dmn aku bener' kecewa itu pas aku jelasin overthinking aku, tapi kamu sama sekali nggak ngegubris hal itu :( Sekadar validasi emosional aja ngga ada. aku pikir mungkin kamu belum mau bahas, jadi aku nunggu bahkan sampai sekarang pun aku masih masi mau nunggu.
+   <br></br>
+   kmu baik kamu ga selingkuh aku tau itu, tapi kamu ngga ngasih apresiasi ke aku, kamu ngga memvalidasi perasaan aku, kamu gaada deeptalk buat aku, kamu nyembunyiin perasaan kamu,  kamu ninggalin aku ngebiarin aku sendiri di saat aku lagi butuh ditenangin, i know ini overthinking aku, aku yang bermasalah. Tapi emang salah ya kalau aku minta ditemenin, diperhatiin, saat aku lagi overthinking tentang hubungan kita?
+   <br></br>
+   aku sayang kamu malah sayang bangetttt, tpi aku juga masih sayang sama diri aku sendiri. aku malah ngerasa kamu mulai nyepelein aku, nyepelain hal yang bersangkutan sama perasan aku, aku ngerasa rasa penasaran kamu ke aku udah habis. Jadi aku mau tanya dengan jujur: kamu mau gimana sama hubungan ini? kalau aku minta udahan, apa kamu bakal setuju?
+   <br></br>
+   sebenernya aku nggak pengen udahan, aku malah pengen terus perbaikin tapi ngeliat sikap kamu bikin aku denial 🙁. klau ditanya seberapa sayang aku sama kamu, aku sayanggggg bangetttt bangettt, saking sayangnya, setiap ada yang beda dari kamu, aku malah nyalahin diri aku sendiri, aku nyari-nyari kesalahan aku di mana, apa yang kurang dari aku, apa aku kurang ngertiin kamu, atau apa aku nggak paham sayangg. karena asal kamu tau kata “gapapa” yang kamu ucapin itu nggak cukup buat aku tenang. 
+   <br></br>
+   semakin kamu diem, semakin aku nyalahin diri aku sendiri. bukan karena aku naif, tapi karena aku takut ada hal dari aku yang nyakitin kamu, tapi kamu pendam sampai perasaan kamu ke aku hilang gitu aja, itu yang paling aku takutin.
+   <br></br>
+   kalau memang aku ada salah, aku minta maaf sebesar besarnya dari lubuk hati aku. maaf yaa tadinya aku bikin ini cuma buat ucapin birthday doanf, tapi malah jadi bahas hal ini. karena aku ngerasa aku nggak punya kesempatan lain buat ngungkapin perasaan aku kalo bukan disini.
+   <br></br>
+   maaf kalau aku berlebihan, aku kaya gini karna masi sayang sama kamu, kalo aku gasayang aku gaakan seribet ini juga karna aku juga ngga mau kehilangan kamu 😟. semoga kamu cermatiin perkataan aku baik baik dan ga salah arti yaa.. Love uu cintanya akuu 🤍🤍</p>`;
+  }
+
+}
+
+renderDots();
+</script>
+
+</body>
+</html>
